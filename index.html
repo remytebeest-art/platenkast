@@ -516,8 +516,110 @@ Benson Boone|Beautiful Things|2024|
 Joost Klein|Europapa|2024|n`;
 const S=RAW.split("\n").map(l=>{const p=l.split("|");return{a:p[0],t:p[1],y:+p[2],g:p[3]||""}});
 
+/* Top 100 van de NPO Radio 2 Top 2000, editie 2026: positie|artiest|titel|jaar van eerste uitgave.
+   Weggelaten omdat bronnen verschillen over het jaar: 46 Het dorp, 56 Flappie, 86 Brabant.
+   Ook weg: 85 Somebody to Love (Live), want het zoeken kan de studioversie van Queen vinden. */
+const TOP=`1|Queen|Bohemian Rhapsody|1975
+2|Billy Joel|Piano Man|1973
+3|Eagles|Hotel California|1976
+4|Coldplay|Fix You|2005
+5|Pearl Jam|Black|1991
+6|Boudewijn de Groot|Avond|1996
+7|Danny Vera|Roller Coaster|2019
+8|Led Zeppelin|Stairway to Heaven|1971
+9|Pink Floyd|Wish You Were Here|1975
+10|Dolly Parton|Jolene|1973
+11|Dire Straits|Brothers in Arms|1985
+12|Dire Straits|Sultans of Swing|1978
+13|Prince|Purple Rain|1984
+14|Metallica|Nothing Else Matters|1991
+15|Guns N' Roses|November Rain|1991
+16|Pink Floyd|Comfortably Numb|1979
+17|Dire Straits|Telegraph Road|1982
+18|DI-RECT|Soldier On|2020
+19|Queen|Love of My Life|1975
+20|Golden Earring|Radar Love|1973
+21|The Cure|A Forest|1980
+22|Fleetwood Mac|The Chain|1977
+23|Racoon|Oceaan|2012
+24|Deep Purple|Child in Time|1970
+25|Pink Floyd|Shine On You Crazy Diamond (Parts I-V)|1975
+26|Toto|Africa|1982
+27|The Beach Boys|God Only Knows|1966
+28|David Bowie|"Heroes"|1977
+29|Fleetwood Mac|Go Your Own Way|1976
+30|Metallica|One|1988
+31|Disturbed|The Sound of Silence|2015
+32|Nirvana|Smells Like Teen Spirit|1991
+33|Phil Collins|In the Air Tonight|1981
+34|Radiohead|Creep|1992
+35|Linkin Park|In the End|2000
+36|Klein Orkest|Over de muur|1984
+37|Metallica|Master of Puppets|1986
+38|Nothing But Thieves|Impossible|2020
+39|AC/DC|Thunderstruck|1990
+40|Queen|Innuendo|1991
+41|Metallica|Enter Sandman|1991
+42|Michael Kiwanuka|Cold Little Heart|2016
+43|The Killers|Mr. Brightside|2003
+44|Bruce Springsteen|The River|1980
+45|Coldplay|Viva la Vida|2008
+47|Coldplay|Yellow|2000
+48|Meat Loaf|Paradise by the Dashboard Light|1977
+49|ABBA|Dancing Queen|1976
+50|Rage Against the Machine|Killing in the Name|1992
+51|The Cranberries|Zombie|1994
+52|Queen|Who Wants to Live Forever|1986
+53|Pearl Jam|Just Breathe|2009
+54|Goo Goo Dolls|Iris|1998
+55|Guns N' Roses|Sweet Child o' Mine|1987
+57|Eminem|Lose Yourself|2002
+58|Supertramp|School|1974
+59|Supertramp|Fool's Overture|1977
+60|Amy Winehouse|Back to Black|2006
+61|Simon & Garfunkel|The Sound of Silence|1964
+62|The Alan Parsons Project|Old and Wise|1982
+63|Lady Gaga & Bradley Cooper|Shallow|2018
+64|U2|Sunday Bloody Sunday|1983
+65|Stef Bos|Papa|1990
+66|John Lennon|Imagine|1971
+67|U2|With or Without You|1987
+68|Depeche Mode|Enjoy the Silence|1990
+69|Johnny Cash|Hurt|2002
+70|Tom Odell|Another Love|2012
+71|Kenny Rogers & Dolly Parton|Islands in the Stream|1983
+72|Queen|The Show Must Go On|1991
+73|Acda en De Munnik|Het regent zonnestralen|1998
+74|Muse|Uprising|2009
+75|Volbeat|Lola Montez|2013
+76|Journey|Don't Stop Believin'|1981
+77|Kate Bush|Running Up That Hill|1985
+78|Michael Jackson|Billie Jean|1982
+79|Oasis|Don't Look Back in Anger|1995
+80|The Verve|Bitter Sweet Symphony|1997
+81|Paolo Nutini|Iron Sky|2014
+82|Fleetwood Mac|Landslide|1975
+83|Kate Bush|Wuthering Heights|1978
+84|Robbie Williams|Angels|1997
+87|Dire Straits|Money for Nothing|1985
+88|Electric Light Orchestra|Mr. Blue Sky|1977
+89|Queen|Somebody to Love|1976
+90|Sam Fender & Olivia Dean|Rein Me In|2025
+91|Muse|Knights of Cydonia|2006
+92|The Beatles|Blackbird|1968
+93|Simple Minds|Belfast Child|1989
+94|Simon & Garfunkel|Bridge over Troubled Water|1970
+95|Pearl Jam|Alive|1991
+96|Creedence Clearwater Revival|Have You Ever Seen the Rain?|1970
+97|Harry Styles|Sign of the Times|2017
+98|Oasis|Wonderwall|1995
+99|Queen|Don't Stop Me Now|1978
+100|Rammstein|Deutschland|2019`;
+TOP.split("\n").forEach(l=>{const p=l.split("|");S.push({a:p[1],t:p[2],y:+p[3],g:"",p:+p[0]})});
+
 const THEMES=[
  {id:"mix",n:"Alles door elkaar",s:"Van Bill Haley tot Espresso",c:"#ff6a3d",f:s=>true},
+ {id:"top",n:"Top 2000",s:"Uit de top 100 van 2026",c:"#e85d5d",f:s=>!!s.p},
  {id:"nl",n:"Nederlandstalig",s:"Van Johnny Jordaan tot Joost Klein",c:"#f07d2e",f:s=>s.g.includes("n")},
  {id:"oud",n:"Vóór 1980",s:"Rock-'n-roll, beat en disco",c:"#e9b93a",f:s=>s.y<1980},
  {id:"80",n:"Jaren 80",s:"Synths en schoudervullingen",c:"#e8478b",f:s=>s.y>=1980&&s.y<1990},
@@ -527,6 +629,8 @@ const THEMES=[
  {id:"rock",n:"Rock",s:"Gitaren door de decennia",c:"#c9c2b0",f:s=>s.g.includes("r")},
  {id:"dans",n:"Dansvloer",s:"Disco, dance en feestplaten",c:"#9bd13c",f:s=>s.g.includes("d")}
 ];
+/* Top 2000-platen horen alleen bij hun eigen thema, anders komen nummers dubbel voor */
+THEMES.forEach(t=>{if(t.id!=="top"){const f=t.f;t.f=s=>!s.p&&f(s)}});
 const DEC={5:"#e9b93a",6:"#e9b93a",7:"#f07d2e",8:"#e8478b",9:"#19b5a5",0:"#4c8dea",1:"#9a6be8",2:"#9bd13c"};
 const col=y=>DEC[Math.floor(y/10)%10];
 const $=id=>document.getElementById(id);
@@ -640,7 +744,7 @@ function render(){
     <div class="ctl"><button class="mini" data-act="play">Speel opnieuw</button><button class="mini" data-act="reveal">Toon titel</button>${spMsg&&cfg.src==="spotify"?`<a class="mini" href="spotify:">Open Spotify</a>`:""}${spMsg&&LOG.length?`<button class="mini" data-act="log">${showLog?"Verberg details":"Details"}</button>`:""}</div>`;
     if(spMsg&&LOG.length&&showLog)h+=`<pre class="log">${esc(LOG.join("\n"))}</pre>`;
   }else{
-    h+=`<h1 class="title">${esc(s.t)}</h1><p class="artist">${esc(s.a)}</p>`;
+    h+=`<h1 class="title">${esc(s.t)}</h1><p class="artist">${esc(s.a)}</p>${s.p?`<p class="note">Nr. ${s.p} in de Top 2000 van 2026</p>`:""}`;
     h+=musicOn()?(res?"":`<div class="ctl"><button class="mini" data-act="play">Speel opnieuw</button></div>`)
       :`<div class="listen">Luister: <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">YouTube</a></div>`
        +(!res&&spMsg?`<p class="artist" style="color:#ff8a8d;font-size:17px">${esc(spMsg)}</p>`+(LOG.length?`<pre class="log">${esc(LOG.join("\n"))}</pre>`:""):"");
